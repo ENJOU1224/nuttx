@@ -98,7 +98,7 @@ if(CONFIG_ARCH_FPU)
   list(APPEND SRCS riscv_fpu.S riscv_fpucmp.c)
 endif()
 
-if(CONFIG_ARCH_RV_ISA_V)
+if(CONFIG_ARCH_RV_VPU)
   list(APPEND SRCS riscv_vpu.S)
 endif()
 

@@ -33,7 +33,7 @@
 
 #include "riscv_macros.S"
 
-#ifdef CONFIG_ARCH_RV_ISA_V
+#ifdef CONFIG_ARCH_RV_VPU
 
 /****************************************************************************
  * Public Symbols
@@ -97,6 +97,11 @@ riscv_vpuconfig:
 
     .type         riscv_savevpu, function
 
+#ifdef CONFIG_ARCH_RV_ISA_ZVE32X
+  .option    push
+  .option    arch, +zve32x
+#endif
+
 riscv_savevpu:
 
   REGLOAD    t0, REG_INT_CTX(a0)
@@ -156,4 +161,8 @@ riscv_restorevpu:
 1:
   ret
 
-#endif /* CONFIG_ARCH_RV_ISA_V */
+#ifdef CONFIG_ARCH_RV_ISA_ZVE32X
+  .option    pop
+#endif
+
+#endif /* CONFIG_ARCH_RV_VPU */

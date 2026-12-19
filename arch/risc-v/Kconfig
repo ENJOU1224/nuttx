@@ -529,15 +529,26 @@ config ARCH_RV_ISA_C
 	bool
 	default n
 
+config ARCH_RV_VPU
+	bool
+	default n
+
 config ARCH_RV_ISA_V
 	bool
 	default n
 	depends on ARCH_FPU
+	select ARCH_RV_VPU
 
-if ARCH_RV_ISA_V
+config ARCH_RV_ISA_ZVE32X
+	bool
+	default n
+	select ARCH_RV_VPU
+
+if ARCH_RV_VPU
 
 config ARCH_RV_VECTOR_BYTE_LENGTH
 	int "Vector Register Length in bytes"
+	default 16 if ARCH_RV_ISA_ZVE32X
 	default 32
 	---help---
 		Predefined vector register length. If CSR vlenb is greater than the

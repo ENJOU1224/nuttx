@@ -59,7 +59,7 @@
 void up_initial_state(struct tcb_s *tcb)
 {
   struct xcptcontext *xcp = &tcb->xcp;
-#if defined(CONFIG_ARCH_RV_ISA_V) && (CONFIG_ARCH_RV_VECTOR_BYTE_LENGTH == 0)
+#if defined(CONFIG_ARCH_RV_VPU) && (CONFIG_ARCH_RV_VECTOR_BYTE_LENGTH == 0)
   uintreg_t *vregs = xcp->vregs;
 #endif
   uintptr_t regval;
@@ -72,7 +72,7 @@ void up_initial_state(struct tcb_s *tcb)
 
   memset(xcp, 0, sizeof(struct xcptcontext));
 
-#if defined(CONFIG_ARCH_RV_ISA_V) && (CONFIG_ARCH_RV_VECTOR_BYTE_LENGTH == 0)
+#if defined(CONFIG_ARCH_RV_VPU) && (CONFIG_ARCH_RV_VECTOR_BYTE_LENGTH == 0)
 
   /* Initialize vector registers */
 

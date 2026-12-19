@@ -285,7 +285,7 @@
 #define XCPTCONTEXT_SIZE    (INT_XCPT_SIZE + FPU_XCPT_SIZE)
 #endif
 
-#ifdef CONFIG_ARCH_RV_ISA_V
+#ifdef CONFIG_ARCH_RV_VPU
 #  define REG_VSTART_NDX    (0)
 #  define REG_VTYPE_NDX     (1)
 #  define REG_VL_NDX        (2)
@@ -302,11 +302,11 @@
 #    define VPU_XCPTC_SIZE  (CONFIG_ARCH_RV_VECTOR_BYTE_LENGTH * 32 + VPU_XCPT_SIZE)
 
 #  endif
-#else /* !CONFIG_ARCH_RV_ISA_V */
+#else /* !CONFIG_ARCH_RV_VPU */
 #  define VPU_XCPT_REGS     (0)
 #  define VPU_XCPT_SIZE     (0)
 #  define VPU_XCPTC_SIZE    (0)
-#endif /* CONFIG_ARCH_RV_ISA_V */
+#endif /* CONFIG_ARCH_RV_VPU */
 
 /* In assembly language, values have to be referenced as byte address
  * offsets.  But in C, it is more convenient to reference registers as
@@ -384,7 +384,7 @@
 #  define REG_FCSR          (INT_REG_SIZE*REG_FCSR_NDX)
 #endif
 
-#ifdef CONFIG_ARCH_RV_ISA_V
+#ifdef CONFIG_ARCH_RV_VPU
 #  define REG_VSTART        (INT_REG_SIZE*REG_VSTART_NDX)
 #  define REG_VTYPE         (INT_REG_SIZE*REG_VTYPE_NDX)
 #  define REG_VL            (INT_REG_SIZE*REG_VL_NDX)
@@ -463,7 +463,7 @@
 #  define REG_FCSR          REG_FCSR_NDX
 #endif
 
-#ifdef CONFIG_ARCH_RV_ISA_V
+#ifdef CONFIG_ARCH_RV_VPU
 #  define REG_VSTART        REG_VSTART_NDX
 #  define REG_VTYPE         REG_VTYPE_NDX
 #  define REG_VL            REG_VL_NDX
@@ -630,7 +630,7 @@ struct xcptcontext
   uintreg_t fregs[FPU_XCPT_REGS];
 #endif
 
-#ifdef CONFIG_ARCH_RV_ISA_V
+#ifdef CONFIG_ARCH_RV_VPU
 #  if CONFIG_ARCH_RV_VECTOR_BYTE_LENGTH > 0
   /* There are 32 vector registers(v0 - v31) with vlenb length. */
 

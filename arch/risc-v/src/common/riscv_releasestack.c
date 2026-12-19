@@ -108,7 +108,7 @@ void up_release_stack(struct tcb_s *dtcb, uint8_t ttype)
 
   /* Release vector register context */
 
-#if defined(CONFIG_ARCH_RV_ISA_V) && (CONFIG_ARCH_RV_VECTOR_BYTE_LENGTH == 0)
+#if defined(CONFIG_ARCH_RV_VPU) && (CONFIG_ARCH_RV_VECTOR_BYTE_LENGTH == 0)
   if (dtcb->xcp.vregs != NULL)
     {
       kmm_free(dtcb->xcp.vregs);

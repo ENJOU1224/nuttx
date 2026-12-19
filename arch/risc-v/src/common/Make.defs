@@ -100,7 +100,7 @@ CMN_ASRCS += riscv_fpu.S
 CMN_CSRCS += riscv_fpucmp.c
 endif
 
-ifeq ($(CONFIG_ARCH_RV_ISA_V),y)
+ifeq ($(CONFIG_ARCH_RV_VPU),y)
 CMN_ASRCS += riscv_vpu.S
 endif
 

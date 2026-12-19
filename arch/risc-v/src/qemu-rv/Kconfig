@@ -38,7 +38,14 @@ config ARCH_CHIP_QEMU_RV_ISA_C
 config ARCH_CHIP_QEMU_RV_ISA_V
 	bool "Standard Extension for Vector Instructions"
 	default n
+	depends on ARCH_FPU
 	select ARCH_RV_ISA_V
+
+config ARCH_CHIP_QEMU_RV_ISA_ZVE32X
+	bool "Embedded Vector Extension (Zve32x, integer-only)"
+	default n
+	depends on !ARCH_CHIP_QEMU_RV_ISA_V
+	select ARCH_RV_ISA_ZVE32X
 
 config ARCH_CHIP_QEMU_RV_CLUSTER
 	bool "Enable cluster support"

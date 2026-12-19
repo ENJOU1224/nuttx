@@ -232,7 +232,7 @@ static inline uintreg_t *riscv_fpuregs(struct tcb_s *tcb)
 #  define riscv_fpuregs(tcb)
 #endif
 
-#ifdef CONFIG_ARCH_RV_ISA_V
+#ifdef CONFIG_ARCH_RV_VPU
 void riscv_vpuconfig(void);
 void riscv_savevpu(uintreg_t *regs, uintreg_t *vregs);
 void riscv_restorevpu(uintreg_t *regs, uintreg_t *vregs);
@@ -260,7 +260,7 @@ static inline void riscv_savecontext(struct tcb_s *tcb)
   riscv_savefpu(tcb->xcp.regs, riscv_fpuregs(tcb));
 #endif
 
-#ifdef CONFIG_ARCH_RV_ISA_V
+#ifdef CONFIG_ARCH_RV_VPU
   /* Save current process VPU state to TCB */
 
   riscv_savevpu(tcb->xcp.regs, riscv_vpuregs(tcb));
@@ -275,7 +275,7 @@ static inline void riscv_restorecontext(struct tcb_s *tcb)
   riscv_restorefpu(tcb->xcp.regs, riscv_fpuregs(tcb));
 #endif
 
-#ifdef CONFIG_ARCH_RV_ISA_V
+#ifdef CONFIG_ARCH_RV_VPU
   /* Restore VPU state for next process */
 
   riscv_restorevpu(tcb->xcp.regs, riscv_vpuregs(tcb));

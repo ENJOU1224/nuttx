@@ -74,6 +74,8 @@ ssize_t up_show_cpuinfo(char *buf, size_t buf_size, off_t file_off)
 #endif
 #ifdef CONFIG_ARCH_RV_ISA_V
       procfs_sprintf(buf, buf_size, &file_off, "%s", "v");
+#elif defined(CONFIG_ARCH_RV_ISA_ZVE32X)
+      procfs_sprintf(buf, buf_size, &file_off, "%s", "_zve32x");
 #endif
 
       /* MMU type */
