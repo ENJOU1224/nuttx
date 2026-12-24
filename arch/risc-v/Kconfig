@@ -537,6 +537,7 @@ config ARCH_RV_ISA_V
 	bool
 	default n
 	depends on ARCH_FPU
+	depends on !ARCH_RV_ISA_ZVE32X
 	select ARCH_RV_VPU
 
 config ARCH_RV_ISA_ZVE32X
